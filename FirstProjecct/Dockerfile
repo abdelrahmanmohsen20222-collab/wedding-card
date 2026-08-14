@@ -24,15 +24,14 @@ RUN dotnet publish "FirstProjecct.csproj" \
     -o /app/publish \
     /p:UseAppHost=false
 
-# Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 
 WORKDIR /app
 
 COPY --from=publish /app/publish .
 
-# Render uses port 8080
 ENV ASPNETCORE_URLS=http://+:8080
+ENV DOTNET_USE_POLLING_FILE_WATCHER=1
 
 EXPOSE 8080
 
